@@ -33,8 +33,8 @@ export const Section = forwardRef<HTMLElement, SectionProps>((props, ref) => {
       <div
         className={cn(
           "absolute -inset-x-(--padding-width) top-0 h-(--divider-height)",
-          "before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw] before:bg-border",
-          "after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw] after:bg-border",
+          "before:bg-border before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw]",
+          "after:bg-border after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw]",
         )}
       />
       {children}

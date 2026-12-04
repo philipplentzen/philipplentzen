@@ -28,9 +28,9 @@ jobs:
       TURBO_API: ${{ secrets.TURBO_API }}
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
-      PLAYWRIGHT_VERSION: "1.60.0"
+      PLAYWRIGHT_VERSION: "1.65.2"
     container:
-      image: mcr.microsoft.com/playwright:v1.60.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --user 1001
     steps:
       - name: 🔍 Resolve PR

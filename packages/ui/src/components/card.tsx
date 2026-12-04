@@ -6,7 +6,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot={"card"}
       className={cn(
-        "group/card @container/card relative m-1 grid overflow-hidden rounded-xl border bg-card p-(--padding-width) text-card-foreground ring-1 ring-border ring-offset-4 ring-offset-background has-data-[slot=card-tile]:p-0",
+        "group/card bg-card text-card-foreground ring-border ring-offset-background @container/card relative m-1 grid overflow-hidden rounded-xl border p-(--padding-width) ring-1 ring-offset-4 has-data-[slot=card-tile]:p-0",
         className,
       )}
       {...props}

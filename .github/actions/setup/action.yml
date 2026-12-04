@@ -4,8 +4,8 @@ description: setup
 
 inputs:
   node-version:
-    description: 'Node.js version'
-    default: '25.3.0'
+    description: "Node.js version"
+    default: "25.3.0"
 
 runs:
   using: "composite"

@@ -23,7 +23,7 @@ export const ProjectDetails = (props: {
 
   return (
     <Card
-      className={"not-prose mb-8 @lg:grid-cols-2 gap-4 p-(--padding-width)"}
+      className={"not-prose mb-8 gap-4 p-(--padding-width) @lg:grid-cols-2"}
     >
       <div className={"flex flex-col"}>
         <span className={"text-secondary text-xs"}>Kunde</span>

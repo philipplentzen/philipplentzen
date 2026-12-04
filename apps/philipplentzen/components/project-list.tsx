@@ -39,7 +39,7 @@ export const ProjectList = async ({
         return (
           <div
             key={title}
-            className={"aspect-video w-full rounded-xl p-1 ring-1 ring-border"}
+            className={"ring-border aspect-video w-full rounded-xl p-1 ring-1"}
           >
             <Link
               title={label}
@@ -47,7 +47,7 @@ export const ProjectList = async ({
               tabIndex={0}
               href={slug.join("/")}
               className={cn(
-                "group/item @container relative flex size-full flex-col items-center overflow-hidden rounded-lg border border-transparent bg-radial-[at_10%_10%] to-accent/10 outline-none ring-1 ring-border transition-all",
+                "group/item to-accent/10 ring-border @container relative flex size-full flex-col items-center overflow-hidden rounded-lg border border-transparent bg-radial-[at_10%_10%] ring-1 transition-all outline-none",
                 color
                   ? "from-(--project-color)/30 text-(--project-color)"
                   : "from-secondary/30 text-accent",
@@ -61,7 +61,7 @@ export const ProjectList = async ({
             >
               <h3
                 className={cn(
-                  "flex h-full shrink-0 flex-col justify-center font-instrument text-[min(var(--text-6xl),11.5cqw)] lowercase leading-none transition-transform group-hover/item:scale-105 max-sm:text-(--project-color)",
+                  "font-instrument flex h-full shrink-0 flex-col justify-center text-[min(var(--text-6xl),11.5cqw)] leading-none lowercase transition-transform group-hover/item:scale-105 max-sm:text-(--project-color)",
                   thumbnail && "h-1/2",
                 )}
               >
@@ -76,7 +76,7 @@ export const ProjectList = async ({
                       "(min-width: 80rem) 33cqw, (min-width: 40rem) 50cqw, 100vw"
                     }
                     className={
-                      "size-full rounded-t border-text/20 border-x border-t object-cover object-top transition-transform group-hover/item:scale-105"
+                      "border-text/20 size-full rounded-t border-x border-t object-cover object-top transition-transform group-hover/item:scale-105"
                     }
                   />
                 </div>

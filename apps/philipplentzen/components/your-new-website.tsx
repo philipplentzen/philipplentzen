@@ -23,7 +23,7 @@ export const YourNewWebsite = () => {
         <Article>
           <H2
             className={cn(
-              "text-[min(var(--text-7xl),14cqw)] text-accent leading-[0.833]",
+              "text-accent text-[min(var(--text-7xl),14cqw)] leading-[0.833]",
             )}
           >
             <i>Deine neue Webseite?</i>

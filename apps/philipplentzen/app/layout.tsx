@@ -86,7 +86,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       className={cn(
-        "max-w-dvw overflow-x-hidden scroll-smooth bg-background text-foreground antialiased transition-colors selection:bg-accent selection:text-secondary",
+        "bg-background text-foreground selection:bg-accent selection:text-secondary max-w-dvw overflow-x-hidden scroll-smooth antialiased transition-colors",
         "before:fixed before:inset-0 before:bg-[url(/images/noise.png)] before:opacity-70",
         caveat.variable,
         fira.variable,
@@ -114,7 +114,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
             className={cn(
               "[--divider-height:--spacing(8)] [--edge-width:--spacing(24)] [--header-height:calc(--spacing(16)+var(--divider-height))] [--padding-width:--spacing(4)] [--pattern-size:--spacing(2)]",
               "sm:[--padding-width:--spacing(6)] lg:[--padding-width:--spacing(8)]",
-              "container relative isolate mx-auto grid w-full",
+              "relative isolate container mx-auto grid w-full",
               "grid-rows-[var(--header-height)_minmax(calc(100dvh-(var(--header-height)+var(--divider-height))),1fr)_var(--divider-height)_auto]",
               "grid-cols-1 md:grid-cols-[var(--edge-width)_minmax(0,1fr)_var(--edge-width)]",
             )}
@@ -122,21 +122,21 @@ export default function RootLayout({ children }: PropsWithChildren) {
             <div
               className={cn(
                 "relative col-start-1 row-span-full hidden md:block",
-                "before:absolute before:left-0 before:h-full before:w-px before:bg-border",
-                "after:absolute after:right-0 after:h-full after:w-px after:bg-border",
+                "before:bg-border before:absolute before:left-0 before:h-full before:w-px",
+                "after:bg-border after:absolute after:right-0 after:h-full after:w-px",
               )}
             />
             <div
               className={cn(
                 "relative col-start-3 row-span-full hidden md:block",
-                "before:absolute before:left-0 before:h-full before:w-px before:bg-border",
-                "after:absolute after:right-0 after:h-full after:w-px after:bg-border",
+                "before:bg-border before:absolute before:left-0 before:h-full before:w-px",
+                "after:bg-border after:absolute after:right-0 after:h-full after:w-px",
               )}
             />
             <header className={cn("relative flex flex-col")}>
               <div
                 className={cn(
-                  "relative flex h-(--divider-height) flex-none items-center justify-between px-(--padding-width) text-muted-foreground",
+                  "text-muted-foreground relative flex h-(--divider-height) flex-none items-center justify-between px-(--padding-width)",
                 )}
               >
                 <div className={"font-mono"}>
@@ -158,14 +158,14 @@ export default function RootLayout({ children }: PropsWithChildren) {
                     </li>
                   </ul>
                 </div>
-                <Today className={"font-caveat font-medium leading-4"} />
+                <Today className={"font-caveat leading-4 font-medium"} />
               </div>
 
               <div
                 className={cn(
                   "relative flex h-full items-center justify-between px-(--padding-width)",
-                  "before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw] before:bg-border",
-                  "after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw] after:bg-border",
+                  "before:bg-border before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw]",
+                  "after:bg-border after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw]",
                 )}
               >
                 <div className={"-ml-2"}>
@@ -176,7 +176,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
                     tabIndex={0}
                     className={cn(
                       "block rounded p-2 transition-all",
-                      "border border-transparent outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                      "focus-visible:border-ring focus-visible:ring-ring/50 border border-transparent outline-none focus-visible:ring-[3px]",
                     )}
                   >
                     <Logo className={"h-8"} />
@@ -203,7 +203,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
                       ))}
                     </NavigationMenuList>
                   </NavigationMenu>
-                  <div className={"hidden h-10 w-px bg-border lg:block"} />
+                  <div className={"bg-border hidden h-10 w-px lg:block"} />
                   <ThemeMenu />
                 </div>
               </div>
@@ -214,21 +214,21 @@ export default function RootLayout({ children }: PropsWithChildren) {
             <div
               className={cn(
                 "relative",
-                "before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw] before:bg-border",
-                "after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw] after:bg-border",
+                "before:bg-border before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw]",
+                "after:bg-border after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw]",
               )}
             />
             <footer className={"grid gap-8 p-(--padding-width) lg:grid-cols-2"}>
               <Card className={"p-4 sm:p-8"}>
                 <i
                   className={
-                    "relative block font-instrument text-[min(var(--text-5xl),14cqw)] text-accent lowercase leading-[0.833]"
+                    "font-instrument text-accent relative block text-[min(var(--text-5xl),14cqw)] leading-[0.833] lowercase"
                   }
                 >
                   Das war&apos;s von mir...
                 </i>
                 <span
-                  className={"mt-1 block text-primary text-sm lowercase italic"}
+                  className={"text-primary mt-1 block text-sm lowercase italic"}
                 >
                   ...Nun bist du dran!
                 </span>
@@ -250,7 +250,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
               </Card>
               <div
                 className={
-                  "grid grid-cols-2 gap-y-4 text-primary text-sm sm:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3"
+                  "text-primary grid grid-cols-2 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3"
                 }
               >
                 <div className={"flex flex-col justify-end"}>
@@ -264,8 +264,8 @@ export default function RootLayout({ children }: PropsWithChildren) {
                           aria-label={`Zu ${item.title} navigieren`}
                           tabIndex={0}
                           className={cn(
-                            "rounded transition-colors hover:text-secondary",
-                            "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:pointer-events-none",
+                            "hover:text-secondary rounded transition-colors",
+                            "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none",
                           )}
                         >
                           {item.title}
@@ -284,8 +284,8 @@ export default function RootLayout({ children }: PropsWithChildren) {
                         aria-label={"Zu Impressum navigieren"}
                         tabIndex={0}
                         className={cn(
-                          "rounded transition-all hover:text-secondary",
-                          "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:pointer-events-none",
+                          "hover:text-secondary rounded transition-all",
+                          "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none",
                         )}
                       >
                         Impressum
@@ -303,8 +303,8 @@ export default function RootLayout({ children }: PropsWithChildren) {
                         aria-label={"E-Mail schreiben"}
                         tabIndex={0}
                         className={cn(
-                          "rounded transition-all hover:text-secondary",
-                          "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:pointer-events-none",
+                          "hover:text-secondary rounded transition-all",
+                          "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none",
                         )}
                       >
                         kontakt@philipplentzen.dev
@@ -320,7 +320,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
               >
                 <div
                   className={
-                    "mask-[url(/pl.svg)] mask-center mask-no-repeat aspect-square h-16 bg-radial-[at_0%_0%] from-secondary to-accent"
+                    "from-secondary to-accent aspect-square h-16 bg-radial-[at_0%_0%] mask-[url(/pl.svg)] mask-center mask-no-repeat"
                   }
                 ></div>
                 <Version />

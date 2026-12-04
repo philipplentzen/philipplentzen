@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <div
         className={cn(
           "@container relative flex flex-col gap-y-8 pt-64 pb-4 sm:pb-16 2xl:pt-96 2xl:pb-32",
-          "before:absolute before:-inset-x-(--padding-width) before:inset-y-0 before:bg-radial-[at_10%_10%] before:from-secondary/30 before:to-accent/10",
+          "before:from-secondary/30 before:to-accent/10 before:absolute before:-inset-x-(--padding-width) before:inset-y-0 before:bg-radial-[at_10%_10%]",
         )}
       >
         <div
@@ -33,7 +33,7 @@ export default function NotFoundPage() {
           </H1>
           <h2
             className={
-              "relative mt-4 font-instrument text-[min(var(--text-7xl),14.5cqw)] text-accent lowercase leading-12 tracking-tight transition-colors"
+              "font-instrument text-accent relative mt-4 text-[min(var(--text-7xl),14.5cqw)] leading-12 tracking-tight lowercase transition-colors"
             }
           >
             <i>Hast du dich verlaufen?</i>

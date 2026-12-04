@@ -23,7 +23,7 @@ export const Article = (props: ComponentProps<"article">) => {
     <Typography
       as={"article"}
       className={cn(
-        "@container prose w-full max-w-none space-y-1 [&_>_*:not(.not-prose)]:max-w-prose",
+        "prose @container w-full max-w-none space-y-1 [&_>_*:not(.not-prose)]:max-w-prose",
         "prose-a:text-secondary",
         "prose-headings:my-0 prose-headings:font-normal prose-headings:leading-none",
         "prose-p:text-foreground",
@@ -49,7 +49,7 @@ const H = (
       <Typography<HTMLHeadingElement>
         as={as}
         className={cn(
-          "scroll-mt-[calc(--spacing(6)+var(--padding-width))] font-instrument lowercase tracking-tight transition-colors",
+          "font-instrument scroll-mt-[calc(--spacing(6)+var(--padding-width))] tracking-tight lowercase transition-colors",
           className,
         )}
         {...otherProps}
@@ -65,7 +65,7 @@ export const H1 = (props: ComponentProps<"h1">) => {
     <H
       as={"h1"}
       className={cn(
-        "relative text-[min(var(--text-8xl),14.5cqw)] text-primary leading-18",
+        "text-primary relative text-[min(var(--text-8xl),14.5cqw)] leading-18",
         className,
       )}
       {...otherProps}
@@ -80,7 +80,7 @@ export const H2 = (props: ComponentProps<"h2">) => {
     <H
       as={"h2"}
       className={cn(
-        "relative text-[min(var(--text-7xl),14.5cqw)] text-primary leading-12",
+        "text-primary relative text-[min(var(--text-7xl),14.5cqw)] leading-12",
         className,
       )}
       {...otherProps}
@@ -95,7 +95,7 @@ export const H3 = (props: ComponentProps<"h3">) => {
     <H
       as={"h3"}
       className={cn(
-        "relative text-[min(var(--text-5xl),14.5cqw)] text-accent leading-[0.833]",
+        "text-accent relative text-[min(var(--text-5xl),14.5cqw)] leading-[0.833]",
         className,
       )}
       {...otherProps}

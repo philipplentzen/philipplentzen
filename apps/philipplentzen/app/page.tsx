@@ -24,14 +24,14 @@ export default async function HomePage() {
       <div
         className={cn(
           "relative flex flex-col gap-y-8 pt-64 pb-4 sm:pb-16 2xl:pt-96 2xl:pb-32",
-          "before:absolute before:-inset-x-(--padding-width) before:inset-y-0 before:bg-card",
+          "before:bg-card before:absolute before:-inset-x-(--padding-width) before:inset-y-0",
         )}
       >
         <div className={"h-48"}>
           <div className={"font-caveat text-foreground/30"}>h1</div>
           <h1
             className={
-              "@container relative font-instrument text-primary lowercase tracking-tight"
+              "font-instrument text-primary @container relative tracking-tight lowercase"
             }
           >
             <span
@@ -47,11 +47,11 @@ export default async function HomePage() {
                 "inline-block w-full text-[min(var(--text-7xl),9.5cqw)] leading-[0.833]"
               }
             >
-              <span className={"inline-block text-secondary"}>
+              <span className={"text-secondary inline-block"}>
                 {"digitaler Tüftler"}
               </span>
               {" & "}
-              <i className={"inline-block text-accent"}>{"Öcher Jong"}</i>
+              <i className={"text-accent inline-block"}>{"Öcher Jong"}</i>
             </span>
           </h1>
         </div>
@@ -134,8 +134,8 @@ export default async function HomePage() {
                     aria-label={`Unter ${title} kontaktieren`}
                     tabIndex={0}
                     className={cn(
-                      "rounded py-2 font-mono leading-4 transition-all hover:text-secondary",
-                      "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:pointer-events-none",
+                      "hover:text-secondary rounded py-2 font-mono leading-4 transition-all",
+                      "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none",
                     )}
                   >
                     {title}
@@ -160,7 +160,7 @@ export default async function HomePage() {
               height={1000}
               sizes={"500px"}
               className={
-                "mask-y-from-80% mask-x-from-80% mask-radial-from-40% mask-radial-at-center absolute -z-10 size-full object-cover object-center opacity-60 saturate-0 dark:invert"
+                "absolute -z-10 size-full mask-y-from-80% mask-x-from-80% mask-radial-from-40% mask-radial-at-center object-cover object-center opacity-60 saturate-0 dark:invert"
               }
             />
           </CardTile>

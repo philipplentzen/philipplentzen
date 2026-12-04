@@ -9,7 +9,7 @@ export const Version = (props: VersionProps) => {
 
   return (
     <span
-      className={cn("font-mono text-muted-foreground text-xs", className)}
+      className={cn("text-muted-foreground font-mono text-xs", className)}
       {...otherProps}
     >
       {process.env.NEXT_PUBLIC_IS_E2E === "1"

@@ -11,15 +11,15 @@
     "version": "changeset version && pnpm install --no-frozen-lockfile"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
-    "@changesets/cli": "^3.0.3",
-    "@changesets/types": "^7.0.0",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
-    "@commitlint/types": "21.2.3",
+    "@biomejs/biome": "2.6.10",
+    "@changesets/cli": "^3.1.0",
+    "@changesets/types": "^7.1.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
     "husky": "9.1.7",
-    "lint-staged": "17.6.0",
-    "turbo": "2.11.10",
+    "lint-staged": "17.6.3",
+    "turbo": "2.11.13",
     "typescript": "catalog:"
   },
   "packageManager": "pnpm@10.28.0"

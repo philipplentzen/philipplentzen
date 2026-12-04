@@ -1,5 +1,25 @@
 # @philipplentzen/philipplentzen
 
+## 1.18.0
+
+### Minor Changes
+
+**✨ Features**
+- change employer
+
+### Patch Changes
+
+**🧹 Chores**
+- update dependencies to latest
+- migrate biome config to 2.6 and re-sort tailwind classes
+- upgrade pnpm to 10.34.9
+
+**🔄 CI**
+- bump Playwright container to 1.65.2
+
+**📦 Dependencies**
+- @philipplentzen/ui@0.0.1
+
 ## 1.17.0
 
 ### Minor Changes

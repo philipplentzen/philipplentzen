@@ -9,6 +9,7 @@ type Page = {
   color?: string;
   year?: number;
   tasks?: string[];
+  tech?: string[];
   thumbnail?: StaticImageData;
   slug: string[];
   Component: ComponentType;
@@ -59,6 +60,7 @@ const importPage = async (filePath: string): Promise<Page | null | never> => {
       color: page.color,
       year: page.year,
       tasks: page.tasks,
+      tech: page.tech,
       thumbnail,
       slug: filePath.replace(/\.mdx$/, "").split("/"),
       Component: page.default,

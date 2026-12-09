@@ -1,0 +1,35 @@
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+# Read by the autolabeler action: labels come from the Conventional Commit PR title.
+autolabeler:
+  - labels: [breaking]
+    title: ['/^\w+(\(.+\))?!:/']
+  - labels: [feature]
+    title: ['/^feat(\(.+\))?!?:/i']
+  - labels: [fix]
+    title: ['/^(fix|perf)(\(.+\))?!?:/i']
+  - labels: [ci]
+    title: ['/^ci(\(.+\))?!?:/i']
+  - labels: [chore]
+    title: ['/^(chore|refactor|style|docs|test|build|release)(\(.+\))?!?:/i']
+
+# Every change bumps patch (the default `semver-increment`); a `!` bumps minor.
+categories:
+  - title: "✨ Features"
+    when: { label: feature }
+  - title: "🐛 Fixes"
+    when: { label: fix }
+  - title: "📦 Dependencies"
+    when: { labels: [dependencies, actions] }
+  - title: "🔄 CI"
+    when: { label: ci }
+  - title: "🧹 Chores"
+    when: { label: chore }
+  - type: version-resolver
+    semver-increment: minor
+    when: { label: breaking }
+
+change-template: "- $TITLE (#$NUMBER)"
+template: |
+  $CHANGES

@@ -1,19 +1,48 @@
 name: 🚢 Deploy
 
 on:
-  workflow_dispatch:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to deploy, e.g. v1.19.0 (also used for rollbacks)"
+        required: true
 
 permissions:
-  contents: read
+  contents: write
   deployments: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: 🚀 Production Deploy
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
+      - name: 🚚 Checkout Release
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+          # GITHUB_TOKEN may not push commits that change .github/workflows; this PAT needs Contents + Workflows write.
+          token: ${{ secrets.PRODUCTION_PUSH_TOKEN || github.token }}
+
+      # The version lives only in the tag, so stamp it into package.json on the
+      # production branch, which is what Coolify builds.
+      - name: 🔖 Point production at Release
+        run: |
+          (cd apps/philipplentzen && npm pkg set version="${TAG#v}")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # --allow-empty: the version can already match, e.g. when redeploying an old tag.
+          git commit -am "release: ${TAG}" --allow-empty
+          git push --force origin HEAD:refs/heads/production
+
       - name: 🏗️ Create GitHub Deployment
         id: deployment
         uses: chrnorm/deployment-action@v2
@@ -21,6 +50,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           environment: production
           environment-url: https://philipplentzen.dev
+          ref: ${{ env.TAG }}
           initial-status: in_progress
 
       - name: 📡 Trigger Production Deployment
@@ -30,7 +60,7 @@ jobs:
             -H "Content-Type: application/json"
 
       - name: ✅ Update Deployment Status
-        if: always()
+        if: always() && steps.deployment.outputs.deployment_id
         uses: chrnorm/deployment-action@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}

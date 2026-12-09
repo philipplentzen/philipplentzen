@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - main
-  pull_request:
+  # pull_request_target so fork PRs get a write token; the job only sets labels and never checks out PR code.
+  pull_request_target:
     types: [opened, reopened, synchronize, edited]
 
 permissions:
@@ -15,7 +16,7 @@ jobs:
     name: 🏷️ Label PR
     runs-on: ubuntu-latest
     # Dependabot PRs get a read-only token, and Dependabot labels its PRs itself.
-    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    if: github.event_name == 'pull_request_target' && github.actor != 'dependabot[bot]'
     permissions:
       contents: read
       pull-requests: write

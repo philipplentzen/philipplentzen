@@ -36,7 +36,10 @@ jobs:
       # production branch, which is what Coolify builds.
       - name: 🔖 Point production at Release
         run: |
-          (cd apps/philipplentzen && npm pkg set version="${TAG#v}")
+          # Handles both `v1.19.0` and legacy Changesets tags like `@philipplentzen/philipplentzen@1.17.0`.
+          version="${TAG##*@}"
+          version="${version#v}"
+          (cd apps/philipplentzen && npm pkg set version="$version")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # --allow-empty: the version can already match, e.g. when redeploying an old tag.

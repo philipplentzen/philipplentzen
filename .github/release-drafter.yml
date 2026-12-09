@@ -2,6 +2,8 @@ name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 
 # Read by the autolabeler action: labels come from the Conventional Commit PR title.
+# sync-labels removes labels that the current title no longer matches (e.g. `feat!:` edited to `fix:`).
+sync-labels: true
 autolabeler:
   - labels: [breaking]
     title: ['/^\w+(\(.+\))?!:/']

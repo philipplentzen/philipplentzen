@@ -9,9 +9,9 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  // Retry in CI so `trace: "retry-with-trace"` actually captures a trace and
-  // transient rendering flakiness doesn't fail the run.
-  retries: process.env.CI ? 2 : 0,
+  // One retry in CI so `trace: "on-first-retry"` captures a trace; more retries
+  // would only hide flaky screenshots.
+  retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 3 : undefined,
   reporter: `html`,
   outputDir: "test-results/",
@@ -30,13 +30,26 @@ export default defineConfig({
   },
   use: {
     baseURL,
-    trace: "retry-with-trace",
+    trace: "on-first-retry",
   },
   projects: [
     {
       name: "Desktop Chrome",
       use: {
         ...devices["Desktop Chrome"],
+      },
+    },
+    {
+      name: "Desktop Chrome Dark",
+      use: {
+        ...devices["Desktop Chrome"],
+        colorScheme: "dark",
+      },
+    },
+    {
+      name: "Mobile Chrome",
+      use: {
+        ...devices["Pixel 7"],
       },
     },
   ],

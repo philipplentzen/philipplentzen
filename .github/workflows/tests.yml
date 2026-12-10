@@ -16,8 +16,32 @@ permissions:
   contents: read
 
 jobs:
+  version:
+    name: 🔎 Playwright Version
+    runs-on: ubuntu-latest
+    outputs:
+      playwright: ${{ steps.pw.outputs.version }}
+    steps:
+      - name: 🚚 Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: apps/philipplentzen/package.json
+          sparse-checkout-cone-mode: false
+
+      # The container tag follows @playwright/test, so Dependabot bumps need no workflow edit.
+      - name: 🔎 Read @playwright/test Version
+        id: pw
+        run: |
+          version="$(jq -r '.devDependencies["@playwright/test"]' apps/philipplentzen/package.json)"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::@playwright/test must be pinned to an exact version to pick the container image (got '$version')."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   playwright:
     name: 🎭 e2e
+    needs: version
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,22 +50,12 @@ jobs:
       TURBO_API: ${{ secrets.TURBO_API }}
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
-      PLAYWRIGHT_VERSION: "1.65.2"
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.version.outputs.playwright }}-noble
       options: --user 1001
     steps:
       - name: 🚚 Checkout
         uses: actions/checkout@v7
-
-      - name: 🔒 Verify Playwright version matches container
-        shell: bash
-        run: |
-          got="$(node -p "require('./apps/philipplentzen/package.json').devDependencies['@playwright/test']")"
-          if [ "$PLAYWRIGHT_VERSION" != "$got" ]; then
-            echo "::error::Container Playwright ($PLAYWRIGHT_VERSION) != @playwright/test ($got). Update the container tag and PLAYWRIGHT_VERSION together."
-            exit 1
-          fi
 
       - name: 🛠️ Setup
         uses: ./.github/actions/setup
@@ -50,7 +64,7 @@ jobs:
         run: pnpm run e2e
 
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ failure() }}
         with:
           name: playwright-report
           path: apps/philipplentzen/playwright-report/

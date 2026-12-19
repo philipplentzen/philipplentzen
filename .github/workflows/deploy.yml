@@ -64,9 +64,10 @@ jobs:
 
       - name: ✅ Update Deployment Status
         if: always() && steps.deployment.outputs.deployment_id
-        uses: chrnorm/deployment-action@v2
+        # deployment-action only creates deployments; updating one needs deployment-status.
+        uses: chrnorm/deployment-status@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          environment: production
-          status: ${{ job.status == 'success' && 'success' || 'failure' }}
+          environment-url: https://philipplentzen.dev
+          state: ${{ job.status == 'success' && 'success' || 'failure' }}
           deployment-id: ${{ steps.deployment.outputs.deployment_id }}

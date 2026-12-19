@@ -33,7 +33,7 @@ jobs:
           token: ${{ secrets.PRODUCTION_PUSH_TOKEN || github.token }}
 
       # The version lives only in the tag, so stamp it into package.json on the
-      # production branch, which is what Coolify builds.
+      # production branch, which is what the hosting builds.
       - name: 🔖 Point production at Release
         run: |
           # Handles both `v1.19.0` and legacy Changesets tags like `@philipplentzen/philipplentzen@1.17.0`.

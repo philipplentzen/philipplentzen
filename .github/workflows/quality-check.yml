@@ -4,7 +4,7 @@ on:
 
 jobs:
   quality:
-    name: ✨Biome
+    name: ✨ Lint and Format with Biome
     runs-on: ubuntu-latest
     env:
       TURBO_API: ${{ secrets.TURBO_API }}

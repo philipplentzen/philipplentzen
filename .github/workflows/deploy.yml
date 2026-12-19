@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: 🚀 Production Deploy
+    name: 🚀 Deploy Release to Production
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}

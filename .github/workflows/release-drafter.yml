@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   title:
-    name: 📝 PR Title
+    name: 📝 Lint PR Title as Conventional Commit
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     steps:
@@ -31,7 +31,7 @@ jobs:
         run: printf '%s\n' "$PR_TITLE" | pnpm commitlint
 
   label:
-    name: 🏷️ Label PR
+    name: 🏷️ Label PR from Title
     runs-on: ubuntu-latest
     # Dependabot PRs get a read-only token, and Dependabot labels its PRs itself.
     if: >-
@@ -45,7 +45,7 @@ jobs:
         uses: release-drafter/release-drafter/autolabeler@v7
 
   draft:
-    name: 📝 Update Release Draft
+    name: 🗒️ Update Release Draft
     runs-on: ubuntu-latest
     if: github.event_name == 'push'
     permissions:

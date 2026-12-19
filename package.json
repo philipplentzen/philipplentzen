@@ -6,15 +6,14 @@
     "dev": "turbo run dev",
     "e2e": "NEXT_PUBLIC_IS_E2E=1 turbo run e2e",
     "format": "biome check --write --unsafe",
-    "prepare": "husky"
+    "prepare": "lefthook install"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
-    "husky": "9.1.7",
-    "lint-staged": "17.6.3",
+    "lefthook": "2.3.3",
     "turbo": "2.11.13",
     "typescript": "catalog:"
   },

@@ -13,6 +13,23 @@ permissions:
   contents: read
 
 jobs:
+  title:
+    name: 📝 PR Title
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    steps:
+      - name: 🚚 Checkout
+        uses: actions/checkout@v7
+
+      - name: 🛠️ Setup
+        uses: ./.github/actions/setup
+
+      # the squash-merge commit and the release notes both use the PR title
+      - name: 🔍 Lint PR Title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm commitlint
+
   label:
     name: 🏷️ Label PR
     runs-on: ubuntu-latest

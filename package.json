@@ -6,7 +6,8 @@
     "dev": "turbo run dev",
     "e2e": "NEXT_PUBLIC_IS_E2E=1 turbo run e2e",
     "format": "biome check --write --unsafe",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

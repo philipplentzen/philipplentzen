@@ -42,8 +42,12 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+// SITE_URL is set at build time for previews; production falls back to the canonical URL.
 const baseURL = new URL(
-  process.env.COOLIFY_URL?.split(",")[0] ?? "http://localhost:3000",
+  process.env.SITE_URL ??
+    (process.env.NODE_ENV === "development"
+      ? "http://localhost:3000"
+      : "https://www.philipplentzen.dev"),
 );
 
 const navigationItems = [

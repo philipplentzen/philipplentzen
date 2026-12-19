@@ -5,7 +5,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**", "out/**"]
+      "outputs": ["out/**"]
     },
     "dev": {
       "cache": false,
@@ -20,6 +20,10 @@
         "tests/**/*.spec.ts",
         "playwright.config.ts"
       ]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
     },
     "//#format": {
       "cache": false

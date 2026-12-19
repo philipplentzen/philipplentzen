@@ -4,7 +4,7 @@ on:
 
 jobs:
   quality:
-    name: ✨Biome
+    name: ✨ Lint and Format with Biome
     runs-on: ubuntu-latest
     env:
       TURBO_API: ${{ secrets.TURBO_API }}
@@ -21,3 +21,22 @@ jobs:
 
       - name: ✨Run Biome
         run: pnpm run format
+
+  types:
+    name: 🔷 Check Types
+    runs-on: ubuntu-latest
+    env:
+      TURBO_API: ${{ secrets.TURBO_API }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+    permissions:
+      contents: read
+    steps:
+      - name: 🚚 Checkout
+        uses: actions/checkout@v7
+
+      - name: 🛠️ Setup
+        uses: ./.github/actions/setup
+
+      - name: 🔷 Run tsc
+        run: pnpm typecheck

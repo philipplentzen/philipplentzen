@@ -2,6 +2,9 @@
   "name": "@philipplentzen/ui",
   "version": "0.0.1",
   "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "private": true,
   "dependencies": {
     "@base-ui/react": "1.9.0",

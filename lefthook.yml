@@ -1,0 +1,11 @@
+pre-commit:
+  jobs:
+    - name: ✨ Lint and Format with Biome
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
+      run: pnpm biome check --write --unsafe --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+pre-push:
+  jobs:
+    - name: 🔷 Check Types
+      run: pnpm typecheck

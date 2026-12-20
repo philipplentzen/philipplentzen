@@ -1,0 +1,30 @@
+name: 🔎 Read Playwright Version
+author: philipplentzen
+description: Read the exact @playwright/test version of the app, which selects the Playwright container image
+
+inputs:
+  package-json:
+    description: "Path to the app's package.json"
+    default: "apps/philipplentzen/package.json"
+
+outputs:
+  version:
+    description: "Exact @playwright/test version, e.g. 1.65.2"
+    value: ${{ steps.read.outputs.version }}
+
+runs:
+  using: "composite"
+  steps:
+    # the container tag follows @playwright/test, so Dependabot bumps need no workflow edit
+    - name: 🔎 Read @playwright/test Version
+      id: read
+      shell: bash
+      env:
+        PACKAGE_JSON: ${{ inputs.package-json }}
+      run: |
+        version="$(jq -r '.devDependencies["@playwright/test"]' "$PACKAGE_JSON")"
+        if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "::error::@playwright/test must be pinned to an exact version to pick the container image (got '$version')."
+          exit 1
+        fi
+        echo "version=$version" >> "$GITHUB_OUTPUT"

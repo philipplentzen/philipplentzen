@@ -42,7 +42,7 @@ jobs:
       pull-requests: write
     steps:
       - name: 🏷️ Label from PR Title
-        uses: release-drafter/release-drafter/autolabeler@v7
+        uses: release-drafter/release-drafter/autolabeler@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
 
   draft:
     name: 🗒️ Update Release Draft
@@ -53,4 +53,4 @@ jobs:
       pull-requests: read
     steps:
       - name: 📝 Update Draft
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0

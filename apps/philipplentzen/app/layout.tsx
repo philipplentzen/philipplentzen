@@ -62,7 +62,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
   return (
     <html
       className={cn(
-        "bg-background text-foreground selection:bg-accent selection:text-secondary max-w-dvw overflow-x-hidden antialiased transition-colors motion-safe:scroll-smooth",
+        "bg-background text-foreground selection:bg-accent selection:text-accent-foreground antialiased transition-colors motion-safe:scroll-smooth",
         "before:fixed before:inset-0 before:bg-[url(/images/noise.png)] before:opacity-70",
         caveat.variable,
         firaCode.variable,
@@ -72,7 +72,8 @@ const RootLayout = ({ children }: PropsWithChildren) => {
       lang={"de"}
       suppressHydrationWarning
     >
-      <body className={"relative max-w-screen overflow-x-hidden"}>
+      {/* 100vw hairlines exceed the client width by the scrollbar width */}
+      <body className={"relative overflow-x-clip"}>
         {process.env.NODE_ENV === "development" && <BreakpointIndicator />}
         {/* next.js skips the scroll to top on navigation when the first element is fixed or sticky */}
         <div hidden />

@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import type { MDXProps } from "mdx/types";
 import type { StaticImageData } from "next/image";
 import type { ComponentType } from "react";
 
@@ -24,14 +25,22 @@ export const technologies = [
 
 export type Technology = (typeof technologies)[number];
 
+export type Quote = {
+  text: string;
+  author: string;
+};
+
 export type Page = {
   title: string;
   slug: string[];
-  Component: ComponentType;
+  Component: ComponentType<MDXProps>;
   color?: string;
   year?: number;
   tasks?: Task[];
   technologies?: Technology[];
+  // one line about what the project achieved for the client
+  // a real client quote, rendered only when the content file exports one
+  quote?: Quote;
   thumbnail?: StaticImageData;
 };
 
@@ -69,6 +78,14 @@ const isOneOf = <T>(values: readonly T[], value: unknown): value is T =>
 const isListOf = <T>(values: readonly T[], value: unknown): value is T[] =>
   Array.isArray(value) && value.every((entry) => isOneOf(values, entry));
 
+const isQuote = (value: unknown): value is Quote =>
+  typeof value === "object" &&
+  value !== null &&
+  "text" in value &&
+  typeof value.text === "string" &&
+  "author" in value &&
+  typeof value.author === "string";
+
 const isStaticImage = (value: unknown): value is StaticImageData =>
   typeof value === "object" &&
   value !== null &&
@@ -84,10 +101,12 @@ const importPage = async (file: string): Promise<Page> => {
     year,
     tasks: pageTasks,
     technologies: pageTechnologies,
+    quote,
     thumbnail,
-  }: { default: ComponentType } & Record<string, unknown> = await import(
-    `@/content/${file}`
-  );
+  }: { default: ComponentType<MDXProps> } & Record<
+    string,
+    unknown
+  > = await import(`@/content/${file}`);
 
   const invalidExport = (name: string) =>
     new Error(`content/${file}: export "${name}" is missing or invalid`);
@@ -108,6 +127,9 @@ const importPage = async (file: string): Promise<Page> => {
   ) {
     throw invalidExport("technologies");
   }
+  if (quote !== undefined && !isQuote(quote)) {
+    throw invalidExport("quote");
+  }
   if (thumbnail !== undefined && !isStaticImage(thumbnail)) {
     throw invalidExport("thumbnail");
   }
@@ -120,6 +142,7 @@ const importPage = async (file: string): Promise<Page> => {
     year,
     tasks: pageTasks,
     technologies: pageTechnologies,
+    quote,
     thumbnail,
   };
 };

@@ -1,3 +1,12 @@
 @import "@philipplentzen/ui/globals.css";
 /* mdx content carries tailwind classes too */
 @source "../**/*.{ts,tsx,mdx}";
+
+/* keeps the project's hue and clamps its lightness, so that text stays readable on both themes */
+@utility text-project {
+  color: oklch(from var(--project-color) min(l, 0.5) c h);
+
+  @variant dark {
+    color: oklch(from var(--project-color) max(l, 0.75) c h);
+  }
+}

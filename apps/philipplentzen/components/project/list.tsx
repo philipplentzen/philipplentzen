@@ -1,25 +1,28 @@
-import { Badge } from "@philipplentzen/ui";
 import { cn } from "@philipplentzen/ui/lib";
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectQuote } from "@/components/project/quote";
 import { listPages, type Page } from "@/lib/content";
 
 type ProjectListProps = {
   filter?: (project: Page) => boolean;
   limit?: number;
+  // the tile titles sit one level below the nearest heading on the page
+  headingLevel?: "h2" | "h3";
 };
 
 const frameClassName = "h-60 w-full rounded-xl p-1 ring-1 ring-border";
 
 const tileClassName = cn(
   "group/item ring-border @container relative flex size-full flex-col overflow-hidden rounded-lg px-5 pt-4 ring-1 transition-shadow outline-none",
-  "hover:ring-current/25 focus-visible:ring-[3px] focus-visible:ring-current/50",
+  "hover:ring-current/25 focus-visible:ring-[3px] focus-visible:ring-current",
 );
 
 export const ProjectList = async ({
   filter = () => true,
   limit,
+  headingLevel: Heading = "h3",
 }: ProjectListProps) => {
   const projects = await listPages(["projects"]);
   // stable ascending sort with undated projects last, then reversed: the screenshots depend on the order of same-year projects
@@ -33,10 +36,7 @@ export const ProjectList = async ({
   return (
     <div className={"not-prose grid gap-3 md:grid-cols-2 xl:grid-cols-3"}>
       {visibleProjects.map(
-        (
-          { title, color, year, tasks, technologies, slug, thumbnail },
-          index,
-        ) => {
+        ({ title, color, year, tasks, quote, slug, thumbnail }, index) => {
           const featured = index === 0;
 
           return (
@@ -45,23 +45,26 @@ export const ProjectList = async ({
               className={cn(
                 frameClassName,
                 featured && "md:col-span-2 md:h-96 xl:row-span-2 xl:h-auto",
+                // shortcut: a tile without a screenshot spans the last row at xl,
+                // which assumes that the tiles before it fill whole rows;
+                // revisit when the number of projects changes
+                !thumbnail && "xl:col-span-full xl:h-auto",
               )}
             >
               <Link
-                title={`Zum Projekt ${title} navigieren`}
                 href={`/${slug.join("/")}`}
                 className={cn(
                   tileClassName,
                   "bg-radial-[at_10%_10%] from-(--project-color)/15 to-(--project-color)/5",
-                  // keep the project's hue, clamp lightness so text stays readable
-                  "text-[oklch(from_var(--project-color)_min(l,0.55)_c_h)] dark:text-[oklch(from_var(--project-color)_max(l,0.75)_c_h)]",
+                  "text-project",
                   featured && "@2xl:px-6 @2xl:pt-5",
+                  !thumbnail && "pb-4",
                 )}
                 style={{ "--project-color": color }}
               >
                 <div className={"flex items-start justify-between gap-4"}>
                   <div className={"flex min-w-0 flex-col gap-1"}>
-                    <h3
+                    <Heading
                       className={cn(
                         "font-instrument truncate leading-none tracking-tight lowercase",
                         featured
@@ -70,11 +73,11 @@ export const ProjectList = async ({
                       )}
                     >
                       {title}
-                    </h3>
+                    </Heading>
                     {tasks && (
                       <p
                         className={
-                          "text-foreground/60 truncate font-mono text-xs leading-4 lowercase"
+                          "text-muted-foreground truncate font-mono text-xs leading-4 lowercase"
                         }
                       >
                         {tasks.join(" / ")}
@@ -87,30 +90,17 @@ export const ProjectList = async ({
                     }
                   >
                     {year}
-                    <ArrowUpRightIcon
+                    <ArrowRightIcon
                       aria-hidden
                       className={
-                        "size-3 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 motion-safe:transition-transform"
+                        "size-3 group-hover/item:translate-x-0.5 motion-safe:transition-transform"
                       }
                     />
                   </span>
                 </div>
 
-                {featured && technologies && (
-                  <ul className={"mt-2.5 flex gap-1 overflow-hidden"}>
-                    {technologies.map((name) => (
-                      <li key={name} className={"shrink-0"}>
-                        <Badge
-                          variant={"ghost"}
-                          className={
-                            "bg-background/60 text-foreground/70 hover:bg-background/60 hover:text-foreground/70 rounded-md border-current/20 px-1.5 font-mono text-[0.6875rem] font-normal lowercase"
-                          }
-                        >
-                          {name}
-                        </Badge>
-                      </li>
-                    ))}
-                  </ul>
+                {featured && quote && (
+                  <ProjectQuote quote={quote} className={"mt-3 text-xl"} />
                 )}
 
                 {thumbnail && (
@@ -139,7 +129,6 @@ export const ProjectList = async ({
       {limit != null && (
         <div className={frameClassName}>
           <Link
-            title={"Alle Projekte anzeigen"}
             href={"/projects"}
             className={cn(
               tileClassName,
@@ -151,11 +140,14 @@ export const ProjectList = async ({
                 "font-instrument text-[min(var(--text-4xl),8cqw)] leading-none tracking-tight lowercase"
               }
             >
-              Mehr anschauen...
+              Alle Projekte
             </span>
-            <span className={"text-foreground/60 font-mono text-xs"}>
-              alle projekte →
-            </span>
+            <ArrowRightIcon
+              aria-hidden
+              className={
+                "text-muted-foreground size-4 group-hover/item:translate-x-0.5 motion-safe:transition-transform"
+              }
+            />
           </Link>
         </div>
       )}

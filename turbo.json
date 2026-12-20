@@ -25,9 +25,6 @@
     "typecheck": {
       "dependsOn": ["^typecheck"],
       "outputs": []
-    },
-    "//#format": {
-      "cache": false
     }
   }
 }

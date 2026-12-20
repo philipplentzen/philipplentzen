@@ -1,17 +1,33 @@
 "use client";
 
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import { cn } from "@philipplentzen/ui/lib";
+import { type ComponentProps, useSyncExternalStore } from "react";
+import { isEndToEndTest } from "@/lib/environment";
 
-export const Today = forwardRef<
-  HTMLSpanElement,
-  ComponentPropsWithoutRef<"span">
->((props, ref) => {
+// the date does not change while the page is open, so nothing to subscribe to
+const subscribe = () => () => {};
+const formatToday = () => new Date().toLocaleDateString("de-DE");
+// the static export runs on the build day, so the server renders no date
+const formatServerToday = () => null;
+
+export const Today = ({ className, ...otherProps }: ComponentProps<"span">) => {
+  const today = useSyncExternalStore(subscribe, formatToday, formatServerToday);
+
+  if (isEndToEndTest) {
+    return (
+      <span className={className} {...otherProps}>
+        E2E Mode
+      </span>
+    );
+  }
+
   return (
-    <span ref={ref} {...props}>
-      {process.env.NEXT_PUBLIC_IS_E2E === "1"
-        ? "E2E Mode"
-        : new Date().toLocaleDateString()}
+    // reserves the width of "dd.mm.yyyy" so that the header doesn't shift on hydration
+    <span
+      className={cn("inline-block min-w-[10ch] text-right", className)}
+      {...otherProps}
+    >
+      {today}
     </span>
   );
-});
-Today.displayName = "Today";
+};

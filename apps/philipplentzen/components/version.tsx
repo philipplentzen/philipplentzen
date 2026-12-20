@@ -1,20 +1,18 @@
 import { cn } from "@philipplentzen/ui/lib";
 import type { ComponentProps } from "react";
+import { isEndToEndTest } from "@/lib/environment";
 import packageJson from "../package.json";
 
-type VersionProps = ComponentProps<"span">;
-
-export const Version = (props: VersionProps) => {
-  const { className, ...otherProps } = props;
-
+export const Version = ({
+  className,
+  ...otherProps
+}: ComponentProps<"span">) => {
   return (
     <span
       className={cn("text-muted-foreground font-mono text-xs", className)}
       {...otherProps}
     >
-      {process.env.NEXT_PUBLIC_IS_E2E === "1"
-        ? "E2E Mode"
-        : `v${packageJson.version}`}
+      {isEndToEndTest ? "E2E Mode" : `v${packageJson.version}`}
     </span>
   );
 };

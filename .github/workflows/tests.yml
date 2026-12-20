@@ -6,7 +6,7 @@ on:
       - "packages/**"
       - "pnpm-lock.yaml"
       - ".github/workflows/tests.yml"
-      - ".github/actions/setup/**"
+      - ".github/actions/**"
 
 concurrency:
   group: e2e-${{ github.head_ref }}
@@ -14,6 +14,11 @@ concurrency:
 
 permissions:
   contents: read
+
+env:
+  TURBO_API: ${{ secrets.TURBO_API }}
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
 
 jobs:
   version:
@@ -25,19 +30,14 @@ jobs:
       - name: 🚚 Checkout
         uses: actions/checkout@v7
         with:
-          sparse-checkout: apps/philipplentzen/package.json
+          sparse-checkout: |
+            apps/philipplentzen/package.json
+            .github/actions/playwright-version
           sparse-checkout-cone-mode: false
 
-      # The container tag follows @playwright/test, so Dependabot bumps need no workflow edit.
       - name: 🔎 Read @playwright/test Version
         id: pw
-        run: |
-          version="$(jq -r '.devDependencies["@playwright/test"]' apps/philipplentzen/package.json)"
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::@playwright/test must be pinned to an exact version to pick the container image (got '$version')."
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/playwright-version
 
   playwright:
     name: 🎭 Run E2E Tests with Playwright
@@ -46,10 +46,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    env:
-      TURBO_API: ${{ secrets.TURBO_API }}
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.version.outputs.playwright }}-noble
       options: --user 1001

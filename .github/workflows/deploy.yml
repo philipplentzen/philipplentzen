@@ -33,7 +33,7 @@ jobs:
           token: ${{ secrets.PRODUCTION_PUSH_TOKEN || github.token }}
 
       # The version lives only in the tag, so stamp it into package.json on the
-      # production branch, which is what the hosting builds.
+      # production branch: the hosting provider builds that branch.
       - name: 🔖 Point production at Release
         run: |
           # Handles both `v1.19.0` and legacy Changesets tags like `@philipplentzen/philipplentzen@1.17.0`.
@@ -48,7 +48,7 @@ jobs:
 
       - name: 🏗️ Create GitHub Deployment
         id: deployment
-        uses: chrnorm/deployment-action@v2
+        uses: chrnorm/deployment-action@500aa6a23c81ffa1acf71072aee3cfa2cc2e556a # v2.0.8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           environment: production
@@ -57,15 +57,19 @@ jobs:
           initial-status: in_progress
 
       - name: 📡 Trigger Production Deployment
+        env:
+          DEPLOY_API: ${{ secrets.DEPLOY_API }}
+          DEPLOY_UUID: ${{ secrets.DEPLOY_UUID }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          curl -sf -X POST "${{ secrets.DEPLOY_API }}?uuid=${{ secrets.DEPLOY_UUID }}" \
-            -H "Authorization: Bearer ${{ secrets.DEPLOY_TOKEN }}" \
+          curl -sf -X POST "$DEPLOY_API?uuid=$DEPLOY_UUID" \
+            -H "Authorization: Bearer $DEPLOY_TOKEN" \
             -H "Content-Type: application/json"
 
       - name: ✅ Update Deployment Status
         if: always() && steps.deployment.outputs.deployment_id
         # deployment-action only creates deployments; updating one needs deployment-status.
-        uses: chrnorm/deployment-status@v2
+        uses: chrnorm/deployment-status@6df8d036fd2fee9eb82936733953da1f8382b41e # v2.0.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           environment-url: https://philipplentzen.dev

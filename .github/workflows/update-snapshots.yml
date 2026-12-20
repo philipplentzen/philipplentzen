@@ -16,6 +16,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  TURBO_API: ${{ secrets.TURBO_API }}
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
 jobs:
   resolve:
     name: 🔍 Resolve PR to Update
@@ -45,23 +50,26 @@ jobs:
             core.setOutput('number', String(number));
             core.setOutput('head_ref', pr.head.ref);
 
-      - name: 🚚 Checkout
+      # the helper comes from the workflow revision: older PR branches don't have it
+      - name: 🚚 Checkout Helper
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/actions/playwright-version
+          sparse-checkout-cone-mode: false
+
+      - name: 🚚 Checkout PR
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.pr.outputs.head_ref }}
+          path: pr
           sparse-checkout: apps/philipplentzen/package.json
           sparse-checkout-cone-mode: false
 
-      # The container tag follows @playwright/test on the PR, so Dependabot bumps need no workflow edit.
       - name: 🔎 Read @playwright/test Version
         id: pw
-        run: |
-          version="$(jq -r '.devDependencies["@playwright/test"]' apps/philipplentzen/package.json)"
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::@playwright/test must be pinned to an exact version to pick the container image (got '$version')."
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/playwright-version
+        with:
+          package-json: pr/apps/philipplentzen/package.json
 
   update:
     name: 📸 Update and Commit Playwright Snapshots
@@ -70,10 +78,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    env:
-      TURBO_API: ${{ secrets.TURBO_API }}
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.resolve.outputs.playwright }}-noble
       options: --user 1001

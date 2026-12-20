@@ -1,7 +1,7 @@
 import { cn } from "@philipplentzen/ui/lib";
 import type { ComponentProps } from "react";
 
-export function Card({ className, ...props }: ComponentProps<"div">) {
+export const Card = ({ className, ...props }: ComponentProps<"div">) => {
   return (
     <div
       data-slot={"card"}
@@ -12,9 +12,9 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
       {...props}
     />
   );
-}
+};
 
-export function CardTile({ className, ...props }: ComponentProps<"div">) {
+export const CardTile = ({ className, ...props }: ComponentProps<"div">) => {
   return (
     <div
       data-slot={"card-tile"}
@@ -25,4 +25,4 @@ export function CardTile({ className, ...props }: ComponentProps<"div">) {
       {...props}
     />
   );
-}
+};

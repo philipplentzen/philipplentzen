@@ -1,41 +1,21 @@
 import { cn } from "@philipplentzen/ui/lib";
-import { cva, type VariantProps } from "class-variance-authority";
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import type { ComponentProps } from "react";
 
-const sectionVariants = cva(
-  [
-    "group/section relative flex flex-col gap-y-6 pt-[calc(var(--divider-height)_+_var(--padding-width))] pb-(--divider-height)",
-  ],
-  {
-    variants: {
-      variant: {
-        default: "",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
-
-type SectionProps = ComponentPropsWithoutRef<"section"> &
-  VariantProps<typeof sectionVariants>;
-
-export const Section = forwardRef<HTMLElement, SectionProps>((props, ref) => {
+export const Section = (props: ComponentProps<"section">) => {
   const { children, className, ...otherProps } = props;
 
   return (
     <section
-      ref={ref}
-      className={cn(sectionVariants({ className }))}
+      className={cn(
+        "group/section relative flex flex-col gap-y-6 pt-[calc(var(--divider-height)_+_var(--padding-width))] pb-(--divider-height)",
+        className,
+      )}
       {...otherProps}
     >
       <div
-        className={cn(
-          "absolute -inset-x-(--padding-width) top-0 h-(--divider-height)",
-          "before:bg-border before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw]",
-          "after:bg-border after:absolute after:bottom-0 after:left-[-100vw] after:h-px after:w-[200vw]",
-        )}
+        className={
+          "divider-top divider-bottom absolute -inset-x-(--padding-width) top-0 h-(--divider-height)"
+        }
       />
       {children}
       <div
@@ -60,5 +40,4 @@ export const Section = forwardRef<HTMLElement, SectionProps>((props, ref) => {
       />
     </section>
   );
-});
-Section.displayName = "Section";
+};

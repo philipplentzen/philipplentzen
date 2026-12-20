@@ -23,23 +23,21 @@ export const YourNewWebsite = () => {
         <Article>
           <H2
             className={cn(
-              "text-accent text-[min(var(--text-7xl),14cqw)] leading-[0.833]",
+              "text-accent-ink text-[min(var(--text-7xl),14cqw)] leading-[0.833]",
             )}
           >
             <i>Deine neue Webseite?</i>
           </H2>
           <p className={"mt-4"}>
-            Du hast &apos;ne Idee im Kopf, ich bring sie ins Web. <br />
-            Mit Code, der sitzt. Mit Design, das wirkt. <br />
-            Und mit Spaß an der Sache.
+            Du hast &apos;ne Idee im Kopf, ich bring sie ins Web.
           </p>
           <ButtonLink
             variant={"outline"}
-            href={"mailto:kontakt@philipplentzen.dev"}
-            title={"Kontakt aufnehmen"}
-            aria-label={"Kontakt aufnehmen"}
+            size={"lg"}
+            className={"min-h-11"}
+            href={"/#contact"}
           >
-            <SparklesIcon />
+            <SparklesIcon data-icon={"inline-start"} />
             Lass uns loslegen!
           </ButtonLink>
         </Article>

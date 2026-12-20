@@ -1,5 +1,5 @@
 {
-  "extends": "@workspace/typescript-config/tsconfig.react.json",
+  "extends": "@philipplentzen/typescript-config/tsconfig.react.json",
   "compilerOptions": {
     "paths": {
       "@philipplentzen/ui/*": ["./src/*"]

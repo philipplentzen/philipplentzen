@@ -1,15 +1,10 @@
 {
-  "extends": "@workspace/typescript-config/tsconfig.next.json",
+  "extends": "@philipplentzen/typescript-config/tsconfig.next.json",
   "compilerOptions": {
     "types": ["node", "mdx"],
     "paths": {
       "@/*": ["./*"]
-    },
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ]
+    }
   },
   "include": [
     "**/*.ts",

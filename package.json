@@ -5,18 +5,21 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "e2e": "NEXT_PUBLIC_IS_E2E=1 turbo run e2e",
-    "format": "biome check --write --unsafe",
+    "format": "biome check --write",
     "prepare": "git config --local --unset-all core.hooksPath '^\\.husky/_$' || true; lefthook install",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
     "lefthook": "2.3.3",
-    "turbo": "2.11.13",
+    "turbo": "2.11.17",
     "typescript": "catalog:"
   },
-  "packageManager": "pnpm@10.34.9"
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

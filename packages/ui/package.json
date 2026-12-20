@@ -7,25 +7,28 @@
   },
   "private": true,
   "dependencies": {
-    "@base-ui/react": "1.9.0",
+    "@base-ui/react": "1.10.0",
     "@tailwindcss/typography": "0.5.20",
     "class-variance-authority": "0.7.1",
     "classnames": "2.5.1",
     "lucide-react": "catalog:",
-    "next-themes": "0.4.6",
-    "react": "catalog:",
-    "react-dom": "catalog:",
+    "next-themes": "catalog:",
     "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
+    "@philipplentzen/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
-    "@turbo/gen": "^2.11.13",
-    "@types/node": "26.6.11",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@workspace/typescript-config": "workspace:*",
-    "tailwindcss": "4.3.5",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
   },
   "exports": {
     ".": "./src/index.ts",

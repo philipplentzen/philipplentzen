@@ -19,10 +19,9 @@ updates:
     labels:
       - "dependencies"
     ignore:
-      # Held back for now: TypeScript 6 drops automatic global @types inclusion,
-      # which breaks the @types/mdx `declare module "*.mdx"` used by MDX imports.
-      - dependency-name: "typescript"
+      # lucide-react 1.0 removes the brand icons (GithubIcon, LinkedinIcon) that app/page.tsx uses
       - dependency-name: "lucide-react"
+        update-types: ["version-update:semver-major"]
     groups:
       production-dependencies:
         dependency-type: "production"

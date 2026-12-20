@@ -1,27 +1,25 @@
 import { Article, H1, H2, H3 } from "@philipplentzen/ui";
 import { cn } from "@philipplentzen/ui/lib";
 import type { MDXComponents } from "mdx/types";
-import Image, { type ImageProps } from "next/image";
-import Link, { type LinkProps } from "next/link";
-import type { ComponentProps } from "react";
+import Link from "next/link";
 
-export function useMDXComponents(components: MDXComponents): MDXComponents {
+export const useMDXComponents = (components: MDXComponents): MDXComponents => {
   return {
-    wrapper: (props) => <Article {...(props as ComponentProps<"article">)} />,
-    a: (props) => <Link {...(props as LinkProps)} />,
-    h1: (props) => <H1 {...(props as ComponentProps<"h1">)} />,
-    h2: (props) => <H2 {...(props as ComponentProps<"h2">)} />,
-    h3: (props) => <H3 {...(props as ComponentProps<"h3">)} />,
-    hr: (props) => (
+    // mdx passes its components map to the wrapper, which is not a dom attribute
+    wrapper: ({ components: _, ...props }) => <Article {...props} />,
+    a: ({ href = "", ...props }) => <Link href={href} {...props} />,
+    h1: H1,
+    h2: H2,
+    h3: H3,
+    hr: ({ className, ...props }) => (
       <hr
         className={cn(
-          "relative my-4 h-px overflow-visible border-none",
-          "before:bg-border before:absolute before:top-0 before:left-[-100vw] before:h-px before:w-[200vw]",
+          "divider-top relative my-4 h-px overflow-visible border-none",
+          className,
         )}
         {...props}
       />
     ),
-    img: (props) => <Image {...(props as ImageProps)} />,
     ...components,
   };
-}
+};

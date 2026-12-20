@@ -1,26 +1,20 @@
 import { Badge, Card } from "@philipplentzen/ui";
 import { cn } from "@philipplentzen/ui/lib";
+import type { Task, Technology } from "@/lib/content";
 
-export const ProjectDetails = (props: {
+type ProjectDetailsProps = {
   client: string;
-  tasks: ("Design" | "Entwicklung" | "Hosting")[];
-  tech: (
-    | "Next.js"
-    | "Nuxt.js"
-    | "Tailwind CSS"
-    | "Directus"
-    | "WordPress"
-    | "Tauri"
-    | "Static"
-    | "MySQL"
-    | "Custom Frameworks"
-    | "S3"
-  )[];
+  tasks: Task[];
+  technologies: Technology[];
   status: "live" | "internal" | "archived";
-  employment: "Freiberuflich";
-}) => {
-  const { client, tasks, tech, status, employment = "Freiberuflich" } = props;
+};
 
+export const ProjectDetails = ({
+  client,
+  tasks,
+  technologies,
+  status,
+}: ProjectDetailsProps) => {
   return (
     <Card
       className={"not-prose mb-8 gap-4 p-(--padding-width) @lg:grid-cols-2"}
@@ -35,11 +29,11 @@ export const ProjectDetails = (props: {
       </div>
       <div className={"flex flex-col"}>
         <span className={"text-secondary text-xs"}>Technologien</span>
-        {tech.join(", ")}
+        {technologies.join(", ")}
       </div>
       <div className={"flex flex-col"}>
         <span className={"text-secondary text-xs"}>Anstellung</span>
-        {employment}
+        Freiberuflich
       </div>
       <div className={"flex flex-col gap-2"}>
         <span className={"text-secondary text-xs"}>Status</span>
@@ -52,15 +46,19 @@ export const ProjectDetails = (props: {
             status === "archived" && "text-destructive",
           )}
         >
-          <div className={`relative mr-1 inline-flex size-2`}>
+          <div className={"relative mr-1 inline-flex size-2"}>
             {status === "live" && (
               <span
-                className={`absolute inline-flex size-full animate-ping rounded-full bg-current/75`}
-              ></span>
+                className={
+                  "absolute inline-flex size-full animate-ping rounded-full bg-current/75"
+                }
+              />
             )}
             <span
-              className={`relative inline-flex size-full rounded-full bg-current`}
-            ></span>
+              className={
+                "relative inline-flex size-full rounded-full bg-current"
+              }
+            />
           </div>
           {status}
         </Badge>

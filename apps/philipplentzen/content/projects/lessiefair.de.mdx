@@ -1,16 +1,17 @@
-import { ProjectDetails } from "@/components/project-details";
+import { ProjectDetails } from "@/components/project/details";
+export { default as thumbnail } from "./img/lessiefair.de.jpg";
 export const title = "lessiefair.de";
 export const color = "oklch(0.527 0.137 150.069)";
 export const year = 2021;
 export const tasks = ["Design", "Entwicklung", "Hosting"];
-export const tech = ["Next.js", "Tailwind CSS", "Directus"];
+export const technologies = ["Next.js", "Tailwind CSS", "Directus"];
 
 ## Details
 
 <ProjectDetails
   client={"Lessiefair"}
   tasks={tasks}
-  tech={tech}
+  technologies={technologies}
   status={"archived"}
 />
 

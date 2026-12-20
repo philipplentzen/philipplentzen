@@ -1,32 +1,19 @@
 import { H1, H2, Section } from "@philipplentzen/ui";
-import { cn } from "@philipplentzen/ui/lib";
-import Image from "next/image";
 import Link from "next/link";
+import { DeviceMockup } from "@/components/device-mockup";
+import { PageHero } from "@/components/page-hero";
 import { ProjectList } from "@/components/project/list";
 
-export default function NotFoundPage() {
+const NotFoundPage = () => {
   return (
     <>
-      <div
-        className={cn(
-          "@container relative flex flex-col gap-y-8 pt-64 pb-4 sm:pb-16 2xl:pt-96 2xl:pb-32",
-          "before:from-secondary/30 before:to-accent/10 before:absolute before:-inset-x-(--padding-width) before:inset-y-0 before:bg-radial-[at_10%_10%]",
-        )}
-      >
-        <div
+      <PageHero>
+        <DeviceMockup
+          sizes={"50vw"}
           className={
-            "absolute -right-(--padding-width) bottom-0 -z-10 hidden aspect-[1.26] w-full overflow-hidden sm:block sm:w-1/2"
+            "absolute -right-(--padding-width) bottom-0 -z-10 hidden w-full sm:block sm:w-1/2"
           }
-        >
-          <Image
-            src={"/images/your-new-website.png"}
-            alt={""}
-            width={294}
-            height={280}
-            className={"absolute w-full"}
-            unoptimized
-          />
-        </div>
+        />
         <div className={"h-48 sm:w-[60%]"}>
           <H1 className={"text-primary sm:text-[min(var(--text-8xl),21cqw)]"}>
             404
@@ -44,7 +31,7 @@ export default function NotFoundPage() {
             Projekte an!
           </p>
         </div>
-      </div>
+      </PageHero>
       <Section>
         <H2 id={"showcase"}>Showcase</H2>
 
@@ -52,4 +39,6 @@ export default function NotFoundPage() {
       </Section>
     </>
   );
-}
+};
+
+export default NotFoundPage;

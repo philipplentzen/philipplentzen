@@ -1,14 +1,12 @@
 import { Badge } from "@philipplentzen/ui";
 import { cn } from "@philipplentzen/ui/lib";
-import { sortBy } from "lodash";
 import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { getPages } from "@/app/api";
+import { listPages, type Page } from "@/lib/content";
 
 type ProjectListProps = {
-  filter?: Parameters<Awaited<ReturnType<typeof getPages>>["filter"]>[0];
+  filter?: (project: Page) => boolean;
   limit?: number;
 };
 
@@ -23,14 +21,22 @@ export const ProjectList = async ({
   filter = () => true,
   limit,
 }: ProjectListProps) => {
-  const projects = await getPages("projects");
-  const sortedProjects = sortBy(projects, "year").reverse();
-  const featuredProjects = sortedProjects.filter(filter).slice(0, limit);
+  const projects = await listPages(["projects"]);
+  // stable ascending sort with undated projects last, then reversed: the screenshots depend on the order of same-year projects
+  const sortedProjects = projects
+    .sort((a, b) =>
+      a.year === b.year ? 0 : (a.year ?? Infinity) - (b.year ?? Infinity),
+    )
+    .reverse();
+  const visibleProjects = sortedProjects.filter(filter).slice(0, limit);
 
   return (
     <div className={"not-prose grid gap-3 md:grid-cols-2 xl:grid-cols-3"}>
-      {featuredProjects.map(
-        ({ title, color, year, tasks, tech, slug, thumbnail }, index) => {
+      {visibleProjects.map(
+        (
+          { title, color, year, tasks, technologies, slug, thumbnail },
+          index,
+        ) => {
           const featured = index === 0;
 
           return (
@@ -43,7 +49,7 @@ export const ProjectList = async ({
             >
               <Link
                 title={`Zum Projekt ${title} navigieren`}
-                href={slug.join("/")}
+                href={`/${slug.join("/")}`}
                 className={cn(
                   tileClassName,
                   "bg-radial-[at_10%_10%] from-(--project-color)/15 to-(--project-color)/5",
@@ -51,7 +57,7 @@ export const ProjectList = async ({
                   "text-[oklch(from_var(--project-color)_min(l,0.55)_c_h)] dark:text-[oklch(from_var(--project-color)_max(l,0.75)_c_h)]",
                   featured && "@2xl:px-6 @2xl:pt-5",
                 )}
-                style={{ "--project-color": color } as unknown as CSSProperties}
+                style={{ "--project-color": color }}
               >
                 <div className={"flex items-start justify-between gap-4"}>
                   <div className={"flex min-w-0 flex-col gap-1"}>
@@ -90,9 +96,9 @@ export const ProjectList = async ({
                   </span>
                 </div>
 
-                {featured && tech && (
+                {featured && technologies && (
                   <ul className={"mt-2.5 flex gap-1 overflow-hidden"}>
-                    {tech.map((name) => (
+                    {technologies.map((name) => (
                       <li key={name} className={"shrink-0"}>
                         <Badge
                           variant={"ghost"}

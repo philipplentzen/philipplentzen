@@ -1,8 +1,9 @@
 import {
   Article,
-  Button,
   Card,
   CardTile,
+  CopyButton,
+  DecorativeIcon,
   H2,
   H3,
   Section,
@@ -10,15 +11,14 @@ import {
 import { cn } from "@philipplentzen/ui/lib";
 import { GithubIcon, InboxIcon, LinkedinIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { CopyButton } from "@/components/copy-button";
 import { ProjectList } from "@/components/project/list";
+import { TextLink } from "@/components/text-link";
 import { YourNewWebsite } from "@/components/your-new-website";
-import HowIWork from "@/content/about-me/how-i-work.mdx";
-import WhatIDo from "@/content/about-me/what-i-do.mdx";
-import WhoIAm from "@/content/about-me/who-i-am.mdx";
+import HowIWork from "./_about-me/how-i-work.mdx";
+import WhatIDo from "./_about-me/what-i-do.mdx";
+import WhoIAm from "./_about-me/who-i-am.mdx";
 
-export default async function HomePage() {
+const HomePage = async () => {
   return (
     <>
       <div
@@ -28,7 +28,9 @@ export default async function HomePage() {
         )}
       >
         <div className={"h-48"}>
-          <div className={"font-caveat text-foreground/30"}>h1</div>
+          <div aria-hidden className={"font-caveat text-foreground/30"}>
+            h1
+          </div>
           <h1
             className={
               "font-instrument text-primary @container relative tracking-tight lowercase"
@@ -125,21 +127,17 @@ export default async function HomePage() {
                     "flex w-full max-w-prose items-center gap-4 py-2 sm:gap-8"
                   }
                 >
-                  <Button size={"icon"} nativeButton={false} render={<div />}>
+                  <DecorativeIcon>
                     <Icon />
-                  </Button>
-                  <Link
+                  </DecorativeIcon>
+                  <TextLink
                     href={href}
                     title={`Unter ${title} kontaktieren`}
                     aria-label={`Unter ${title} kontaktieren`}
-                    tabIndex={0}
-                    className={cn(
-                      "hover:text-secondary rounded py-2 font-mono leading-4 transition-all",
-                      "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none",
-                    )}
+                    className={"py-2 font-mono leading-4"}
                   >
                     {title}
-                  </Link>
+                  </TextLink>
                   <CopyButton
                     value={href.replace("mailto:", "")}
                     className={"ml-auto hidden sm:flex"}
@@ -168,4 +166,6 @@ export default async function HomePage() {
       </Section>
     </>
   );
-}
+};
+
+export default HomePage;

@@ -4,15 +4,15 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { cn } from "@philipplentzen/ui/lib";
 import { ChevronDownIcon } from "lucide-react";
 import type { ComponentPropsWithRef } from "react";
-import { navigationMenuTriggerStyle } from ".";
+import { navigationMenuTriggerStyle } from "./navigation.styles";
 
-function NavigationMenu({
+const NavigationMenu = ({
   align = "start",
   className,
   children,
   ...props
 }: NavigationMenuPrimitive.Root.Props &
-  Pick<NavigationMenuPrimitive.Positioner.Props, "align">) {
+  Pick<NavigationMenuPrimitive.Positioner.Props, "align">) => {
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -26,12 +26,12 @@ function NavigationMenu({
       <NavigationMenuPositioner align={align} />
     </NavigationMenuPrimitive.Root>
   );
-}
+};
 
-function NavigationMenuList({
+const NavigationMenuList = ({
   className,
   ...props
-}: ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) {
+}: ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) => {
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
@@ -42,12 +42,12 @@ function NavigationMenuList({
       {...props}
     />
   );
-}
+};
 
-function NavigationMenuItem({
+const NavigationMenuItem = ({
   className,
   ...props
-}: ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>) {
+}: ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>) => {
   return (
     <NavigationMenuPrimitive.Item
       data-slot="navigation-menu-item"
@@ -55,13 +55,13 @@ function NavigationMenuItem({
       {...props}
     />
   );
-}
+};
 
-function NavigationMenuTrigger({
+const NavigationMenuTrigger = ({
   className,
   children,
   ...props
-}: NavigationMenuPrimitive.Trigger.Props) {
+}: NavigationMenuPrimitive.Trigger.Props) => {
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
@@ -75,12 +75,12 @@ function NavigationMenuTrigger({
       />
     </NavigationMenuPrimitive.Trigger>
   );
-}
+};
 
-function NavigationMenuContent({
+const NavigationMenuContent = ({
   className,
   ...props
-}: NavigationMenuPrimitive.Content.Props) {
+}: NavigationMenuPrimitive.Content.Props) => {
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
@@ -91,16 +91,16 @@ function NavigationMenuContent({
       {...props}
     />
   );
-}
+};
 
-function NavigationMenuPositioner({
+const NavigationMenuPositioner = ({
   className,
   side = "bottom",
   sideOffset = 8,
   align = "start",
   alignOffset = 0,
   ...props
-}: NavigationMenuPrimitive.Positioner.Props) {
+}: NavigationMenuPrimitive.Positioner.Props) => {
   return (
     <NavigationMenuPrimitive.Portal>
       <NavigationMenuPrimitive.Positioner
@@ -109,23 +109,23 @@ function NavigationMenuPositioner({
         align={align}
         alignOffset={alignOffset}
         className={cn(
-          "isolate z-50 h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] transition-[top,left,right,bottom] transition-[top,left,right,bottom] duration-300 duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-[instant]:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
+          "isolate z-50 h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-[instant]:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
           className,
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) bg-popover text-popover-foreground ring-foreground/10 relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg shadow ring-1 transition-[opacity,transform,width,height,scale,translate] transition-all duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[starting-style]:scale-90 data-[starting-style]:opacity-0">
+        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) bg-popover text-popover-foreground ring-foreground/10 relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg shadow ring-1 transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[ending-style]:duration-150 data-[starting-style]:scale-90 data-[starting-style]:opacity-0">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
     </NavigationMenuPrimitive.Portal>
   );
-}
+};
 
-function NavigationMenuLink({
+const NavigationMenuLink = ({
   className,
   ...props
-}: NavigationMenuPrimitive.Link.Props) {
+}: NavigationMenuPrimitive.Link.Props) => {
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
@@ -136,12 +136,12 @@ function NavigationMenuLink({
       {...props}
     />
   );
-}
+};
 
-function NavigationMenuIndicator({
+const NavigationMenuIndicator = ({
   className,
   ...props
-}: ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>) {
+}: ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>) => {
   return (
     <NavigationMenuPrimitive.Icon
       data-slot="navigation-menu-indicator"
@@ -154,7 +154,7 @@ function NavigationMenuIndicator({
       <div className="bg-border relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm shadow-md" />
     </NavigationMenuPrimitive.Icon>
   );
-}
+};
 
 export {
   NavigationMenu,

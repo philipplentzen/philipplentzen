@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @source "../components/*.{ts,tsx}";
-@source "../../../../apps/**/*.{ts,tsx}";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -110,4 +109,29 @@ html[data-theme="dark"] {
 
 @utility bg-card {
   background-image: var(--card);
+}
+
+/* full-bleed hairlines: they span the viewport even inside padded containers */
+@utility divider-top {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100vw;
+    height: 1px;
+    width: 200vw;
+    background-color: var(--color-border);
+  }
+}
+
+@utility divider-bottom {
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -100vw;
+    height: 1px;
+    width: 200vw;
+    background-color: var(--color-border);
+  }
 }

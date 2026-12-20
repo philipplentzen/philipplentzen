@@ -1,0 +1,3 @@
+@import "@philipplentzen/ui/globals.css";
+/* mdx content carries tailwind classes too */
+@source "../**/*.{ts,tsx,mdx}";

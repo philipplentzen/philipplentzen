@@ -1,8 +1,8 @@
-import { Article, Button, Card, CardTile, H2 } from "@philipplentzen/ui";
+import { Article, Card, CardTile, H2 } from "@philipplentzen/ui";
 import { cn } from "@philipplentzen/ui/lib";
 import { SparklesIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { ButtonLink } from "@/components/text-link";
 
 export const YourNewWebsite = () => {
   return (
@@ -33,20 +33,15 @@ export const YourNewWebsite = () => {
             Mit Code, der sitzt. Mit Design, das wirkt. <br />
             Und mit Spaß an der Sache.
           </p>
-          <Button
+          <ButtonLink
             variant={"outline"}
-            nativeButton={false}
-            render={
-              <Link
-                href={"mailto:kontakt@philipplentzen.dev"}
-                title={"Kontakt aufnehmen"}
-                aria-label={"Kontakt aufnehmen"}
-              />
-            }
+            href={"mailto:kontakt@philipplentzen.dev"}
+            title={"Kontakt aufnehmen"}
+            aria-label={"Kontakt aufnehmen"}
           >
             <SparklesIcon />
             Lass uns loslegen!
-          </Button>
+          </ButtonLink>
         </Article>
       </CardTile>
     </Card>

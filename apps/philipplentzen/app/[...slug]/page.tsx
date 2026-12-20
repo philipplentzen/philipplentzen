@@ -1,9 +1,9 @@
 import { H1, Section } from "@philipplentzen/ui";
-import { cn } from "@philipplentzen/ui/lib";
-import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
-import { getPage, getPages } from "@/app/api";
+import { DeviceMockup } from "@/components/device-mockup";
+import { PageHero } from "@/components/page-hero";
+import { findPage, listPages } from "@/lib/content";
 
 type ContentPageProps = {
   params: Promise<{
@@ -11,19 +11,32 @@ type ContentPageProps = {
   }>;
 };
 
-export async function generateStaticParams() {
-  const pages = await getPages();
+export const generateStaticParams = async () => {
+  const pages = await listPages();
 
-  return pages.map((page) => ({
-    slug: page.slug,
-  }));
-}
+  return pages.map(({ slug }) => ({ slug }));
+};
 
-export default async function ContentPage(props: ContentPageProps) {
-  const params = await props.params;
-  const { slug } = params;
+export const generateMetadata = async ({
+  params,
+}: ContentPageProps): Promise<Metadata> => {
+  const { slug } = await params;
+  const page = await findPage(slug);
 
-  const page = await getPage(slug);
+  if (!page) {
+    return {};
+  }
+
+  return {
+    // the site writes every title in lowercase, like the css on the headings
+    title: page.title.toLowerCase(),
+    alternates: { canonical: `/${slug.join("/")}` },
+  };
+};
+
+const ContentPage = async ({ params }: ContentPageProps) => {
+  const { slug } = await params;
+  const page = await findPage(slug);
 
   if (!page) {
     return notFound();
@@ -31,79 +44,34 @@ export default async function ContentPage(props: ContentPageProps) {
 
   return (
     <>
-      <div
-        className={cn(
-          "@container relative flex flex-col gap-y-8 pt-64 pb-4 sm:pb-16 2xl:pt-96 2xl:pb-32",
-          "before:to-accent/10 before:absolute before:-inset-x-(--padding-width) before:inset-y-0 before:bg-radial-[at_10%_10%] before:from-(--project-color)/30",
-        )}
-        style={
-          {
-            "--project-color": page.color || "var(--secondary)",
-          } as unknown as CSSProperties
-        }
-      >
+      <PageHero color={page.color}>
         {page.thumbnail && (
-          <div
+          <DeviceMockup
+            screenshot={page.thumbnail}
+            sizes={"25cqw"}
             className={
-              "absolute -right-(--padding-width) bottom-0 -z-10 hidden aspect-[1.26] w-full overflow-hidden sm:block sm:w-1/2"
+              "absolute -right-(--padding-width) bottom-0 -z-10 hidden w-full sm:block sm:w-1/2"
             }
-          >
-            <Image
-              src={"/images/your-new-website.png"}
-              alt={""}
-              width={294}
-              height={280}
-              className={"absolute w-full"}
-              unoptimized
-            />
-            <Image
-              alt={""}
-              src={page.thumbnail}
-              sizes={"25cqw"}
-              className={
-                "absolute top-[10%] left-[22.5%] h-[45%] w-[48%] rounded object-cover object-top"
-              }
-            />
-          </div>
+          />
         )}
         <div className={"h-48 sm:w-[60%]"}>
           <H1
             className={
               "text-(--project-color) sm:text-[min(var(--text-8xl),21cqw)]"
             }
-            style={
-              {
-                "--project-color": page.color || "var(--primary)",
-              } as unknown as CSSProperties
-            }
+            style={{ "--project-color": page.color ?? "var(--primary)" }}
           >
             {page.title}
           </H1>
         </div>
-      </div>
+      </PageHero>
 
       {page.thumbnail && (
-        <div
-          className={
-            "relative mx-auto mt-8 block aspect-[1.26] h-64 overflow-hidden sm:hidden"
-          }
-        >
-          <Image
-            src={"/images/your-new-website.png"}
-            alt={""}
-            width={294}
-            height={280}
-            className={"w-full"}
-          />
-          <Image
-            alt={""}
-            src={page.thumbnail}
-            sizes={"50cqw"}
-            className={
-              "absolute top-[10%] left-[22.5%] h-[45%] w-[48%] rounded object-cover object-top"
-            }
-          />
-        </div>
+        <DeviceMockup
+          screenshot={page.thumbnail}
+          sizes={"50cqw"}
+          className={"mx-auto mt-8 block h-64 sm:hidden"}
+        />
       )}
 
       <Section>
@@ -111,4 +79,6 @@ export default async function ContentPage(props: ContentPageProps) {
       </Section>
     </>
   );
-}
+};
+
+export default ContentPage;

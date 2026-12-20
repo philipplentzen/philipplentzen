@@ -12,7 +12,9 @@
 :root {
   --background: var(--color-slate-50);
   --foreground: var(--color-gray-900);
-  --card: radial-gradient(
+  /* flat tint for cards: the gradient belongs to the hero alone */
+  --card: oklch(from var(--secondary) l c h / 0.07);
+  --card-highlight: radial-gradient(
     at 10% 10%,
     oklch(from var(--secondary) l c h / 0.2),
     oklch(from var(--accent) l c h / 0.1)
@@ -27,10 +29,13 @@
   --muted: --alpha(var(--foreground) / 5%);
   --muted-foreground: color-mix(
     in srgb,
-    var(--color-foreground) 40%,
+    var(--color-foreground) 65%,
     var(--color-background)
   );
   --accent: var(--color-amber-400);
+  /* text in the accent hues: amber 400 and teal 500 are fills that fail as text on the light background */
+  --accent-ink: var(--color-amber-700);
+  --secondary-ink: oklch(from var(--color-teal-700) 0.47 c h);
   --accent-foreground: var(--foreground);
   --destructive: var(--color-red-500);
   --destructive-foreground: var(--color-red-700);
@@ -42,7 +47,8 @@
   --warning-foreground: var(--color-amber-700);
   --border: --alpha(var(--foreground) / 10%);
   --input: #d1e1ed;
-  --ring: var(--secondary);
+  /* the ink shade keeps the solid focus border above 3:1 on the light background */
+  --ring: var(--secondary-ink);
 }
 
 html[data-theme="dark"] {
@@ -50,6 +56,8 @@ html[data-theme="dark"] {
   --foreground: var(--color-slate-200);
   --primary: var(--color-sky-200);
   --secondary: var(--color-teal-300);
+  --accent-ink: var(--accent);
+  --secondary-ink: var(--secondary);
   --muted: --alpha(var(--foreground) / 10%);
   --accent-foreground: var(--background);
   --destructive: color-mix(
@@ -77,10 +85,12 @@ html[data-theme="dark"] {
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-ink: var(--secondary-ink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-info: var(--info);
@@ -105,21 +115,30 @@ html[data-theme="dark"] {
   * {
     @apply border-border;
   }
+
+  html {
+    scrollbar-color: --alpha(var(--color-foreground) / 30%) transparent;
+  }
 }
 
 @utility bg-card {
-  background-image: var(--card);
+  background-color: var(--card);
 }
 
-/* full-bleed hairlines: they span the viewport even inside padded containers */
+@utility bg-card-highlight {
+  background-image: var(--card-highlight);
+}
+
+/* full-bleed hairlines: they span the viewport even inside padded containers
+   and center on the element, so that the element has to sit centered in the viewport */
 @utility divider-top {
   &::before {
     content: "";
     position: absolute;
     top: 0;
-    left: -100vw;
+    left: calc(50% - 50vw);
     height: 1px;
-    width: 200vw;
+    width: 100vw;
     background-color: var(--color-border);
   }
 }
@@ -129,9 +148,9 @@ html[data-theme="dark"] {
     content: "";
     position: absolute;
     bottom: 0;
-    left: -100vw;
+    left: calc(50% - 50vw);
     height: 1px;
-    width: 200vw;
+    width: 100vw;
     background-color: var(--color-border);
   }
 }

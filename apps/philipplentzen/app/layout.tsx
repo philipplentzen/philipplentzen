@@ -62,7 +62,8 @@ const RootLayout = ({ children }: PropsWithChildren) => {
   return (
     <html
       className={cn(
-        "bg-background text-foreground selection:bg-accent selection:text-accent-foreground antialiased transition-colors motion-safe:scroll-smooth",
+        // overflow on html keeps the viewport from taking the overflow of body: body must clip it itself
+        "bg-background text-foreground selection:bg-accent selection:text-accent-foreground overflow-x-clip antialiased transition-colors motion-safe:scroll-smooth",
         "before:fixed before:inset-0 before:bg-[url(/images/noise.png)] before:opacity-70",
         caveat.variable,
         firaCode.variable,

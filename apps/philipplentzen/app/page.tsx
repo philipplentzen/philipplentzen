@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import {
   Article,
   Card,
@@ -9,7 +12,12 @@ import {
   Section,
 } from "@philipplentzen/ui";
 import { cn } from "@philipplentzen/ui/lib";
-import { GithubIcon, InboxIcon, LinkedinIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  GithubIcon,
+  InboxIcon,
+  LinkedinIcon,
+} from "lucide-react";
 import Image from "next/image";
 import { ProjectList } from "@/components/project/list";
 import { TextLink } from "@/components/text-link";
@@ -18,19 +26,28 @@ import HowIWork from "./_about-me/how-i-work.mdx";
 import WhatIDo from "./_about-me/what-i-do.mdx";
 import WhoIAm from "./_about-me/who-i-am.mdx";
 
+// the portrait follows later: until the file exists, the card shows only the text
+const hasPortrait = existsSync(
+  path.join(process.cwd(), "public/images/portrait.jpg"),
+);
+
 const HomePage = async () => {
   return (
     <>
       <div
         className={cn(
           "relative flex flex-col gap-y-8 pt-64 pb-4 sm:pb-16 2xl:pt-96 2xl:pb-32",
-          "before:bg-card before:absolute before:-inset-x-(--padding-width) before:inset-y-0",
+          "before:bg-card-highlight before:absolute before:-inset-x-(--padding-width) before:inset-y-0",
         )}
       >
-        <div className={"h-48"}>
-          <div aria-hidden className={"font-caveat text-foreground/30"}>
+        <div className={"flex h-48 flex-col gap-2"}>
+          {/* the same decorative level label as the shared headings */}
+          <span
+            aria-hidden
+            className={"font-caveat text-foreground/30 leading-4"}
+          >
             h1
-          </div>
+          </span>
           <h1
             className={
               "font-instrument text-primary @container relative tracking-tight lowercase"
@@ -42,25 +59,24 @@ const HomePage = async () => {
               }
             >
               {"Kreativer Entwickler,"}
-            </span>
-            <br />
+            </span>{" "}
             <span
               className={
                 "inline-block w-full text-[min(var(--text-7xl),9.5cqw)] leading-[0.833]"
               }
             >
-              <span className={"text-secondary inline-block"}>
+              <span className={"text-secondary-ink inline-block"}>
                 {"digitaler Tüftler"}
               </span>
               {" & "}
-              <i className={"text-accent inline-block"}>{"Öcher Jong"}</i>
+              <i className={"text-accent-ink inline-block"}>{"Öcher Jong"}</i>
             </span>
           </h1>
         </div>
       </div>
 
       <Section>
-        <H2 id={"showcase"}>Showcase</H2>
+        <H2 id={"projects"}>Ausgewählte Projekte</H2>
 
         <ProjectList filter={({ thumbnail }) => !!thumbnail} limit={5} />
       </Section>
@@ -70,7 +86,7 @@ const HomePage = async () => {
       </Section>
 
       <Section>
-        <H2 id={"about-me"}>Über Mich</H2>
+        <H2 id={"about-me"}>Über mich</H2>
 
         <div className={"grid gap-4 lg:grid-cols-2"}>
           <Card>
@@ -79,8 +95,28 @@ const HomePage = async () => {
           <Card>
             <HowIWork />
           </Card>
-          <Card className={"col-span-full"}>
-            <WhoIAm />
+          <Card
+            className={cn("col-span-full", hasPortrait && "lg:grid-cols-3")}
+          >
+            {hasPortrait ? (
+              <>
+                <CardTile className={"lg:col-span-2"}>
+                  <WhoIAm />
+                </CardTile>
+                <CardTile className={"min-h-64 max-lg:border-t lg:border-l"}>
+                  {/* the same desaturated treatment as the map */}
+                  <Image
+                    src={"/images/portrait.jpg"}
+                    alt={"Porträt von Philipp Lentzen"}
+                    fill
+                    sizes={"(min-width: 64rem) 33vw, 100vw"}
+                    className={"object-cover object-top saturate-0"}
+                  />
+                </CardTile>
+              </>
+            ) : (
+              <WhoIAm />
+            )}
           </Card>
         </div>
       </Section>
@@ -93,13 +129,9 @@ const HomePage = async () => {
             <Article>
               <H3>Meld dich mal!</H3>
               <p>
-                Du brauchst eine <strong>neue Webseite</strong> oder willst ein{" "}
-                <strong>bestehendes Projekt weiterentwickeln</strong>? <br />
-                Ich helfe dir gerne!
-              </p>
-              <p>
-                Sag mir, was du vorhast, und wir finden gemeinsam die beste
-                Lösung.
+                Du brauchst eine <strong>neue Webseite</strong> oder willst ein
+                bestehendes Projekt weiterentwickeln? Sag mir, was du vorhast,
+                und wir finden gemeinsam die beste Lösung.
               </p>
             </Article>
 
@@ -108,23 +140,25 @@ const HomePage = async () => {
                 {
                   icon: InboxIcon,
                   href: "mailto:kontakt@philipplentzen.dev",
-                  title: "kontakt@philipplentzen.dev",
+                  label: "kontakt@philipplentzen.dev",
                 },
                 {
                   icon: LinkedinIcon,
                   href: "https://www.linkedin.com/in/philipplentzen/",
-                  title: "@philipplentzen",
+                  platform: "LinkedIn",
+                  label: "@philipplentzen",
                 },
                 {
                   icon: GithubIcon,
                   href: "https://github.com/philipplentzen/",
-                  title: "@philipplentzen",
+                  platform: "GitHub",
+                  label: "@philipplentzen",
                 },
-              ].map(({ icon: Icon, href, title }) => (
+              ].map(({ icon: Icon, href, platform, label }) => (
                 <li
                   key={href}
                   className={
-                    "flex w-full max-w-prose items-center gap-4 py-2 sm:gap-8"
+                    "flex w-full max-w-prose items-center gap-4 py-1 sm:gap-8"
                   }
                 >
                   <DecorativeIcon>
@@ -132,15 +166,25 @@ const HomePage = async () => {
                   </DecorativeIcon>
                   <TextLink
                     href={href}
-                    title={`Unter ${title} kontaktieren`}
-                    aria-label={`Unter ${title} kontaktieren`}
-                    className={"py-2 font-mono leading-4"}
+                    className={
+                      "inline-flex min-h-11 min-w-0 items-center gap-1 font-mono wrap-anywhere"
+                    }
                   >
-                    {title}
+                    {/* the icon names the platform visually; screen readers need it as text */}
+                    {platform && (
+                      <span className={"sr-only"}>{platform}: </span>
+                    )}
+                    {label}
+                    {href.startsWith("https:") && (
+                      <ArrowUpRightIcon
+                        aria-hidden
+                        className={"size-4 shrink-0"}
+                      />
+                    )}
                   </TextLink>
                   <CopyButton
                     value={href.replace("mailto:", "")}
-                    className={"ml-auto hidden sm:flex"}
+                    className={"ml-auto size-11"}
                   />
                 </li>
               ))}
@@ -148,12 +192,13 @@ const HomePage = async () => {
           </CardTile>
           <CardTile
             className={
-              "size-full min-h-64 overflow-hidden max-lg:border-t lg:border-l"
+              // decorative: on phones it only pushes the footer down
+              "size-full min-h-64 overflow-hidden max-lg:hidden lg:border-l"
             }
           >
             <Image
               src={"/images/map.png"}
-              alt={"Karte von Aachen"}
+              alt={""}
               width={1000}
               height={1000}
               sizes={"500px"}

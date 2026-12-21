@@ -10,7 +10,12 @@ export const DecorativeIcon = ({
   return (
     <div
       aria-hidden
-      className={cn(buttonVariants({ size: "icon" }), className)}
+      // no pointer events: the icon never takes the pressed state of a button
+      className={cn(
+        buttonVariants({ size: "icon" }),
+        "pointer-events-none",
+        className,
+      )}
       {...otherProps}
     />
   );

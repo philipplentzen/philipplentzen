@@ -21,7 +21,8 @@ export const CopyButton = ({
   const label = {
     idle: `"${value}" in die Zwischenablage kopieren`,
     copied: "Kopiert!",
-    failed: "Kopieren fehlgeschlagen",
+    failed:
+      "Kopieren fehlgeschlagen. Bitte markiere den Text und kopiere ihn von Hand.",
   }[status];
   const Icon = { idle: CopyIcon, copied: CheckIcon, failed: XIcon }[status];
   const statusVariant = (

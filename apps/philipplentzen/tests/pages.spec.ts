@@ -9,6 +9,15 @@ import { expect, test } from "@playwright/test";
     await page.goto(path);
     await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
   });
+
+  test(`${name} page does not scroll sideways`, async ({ page }) => {
+    await page.goto(path);
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth).toBe(clientWidth);
+  });
 });
 
 test("project page has its own title", async ({ page }) => {
